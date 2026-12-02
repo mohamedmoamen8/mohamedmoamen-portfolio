@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en" class="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="canonical" href="https://mohamedmoamen-portfolio.vercel.app/" />
+
+    <title>Mohamed Moamen — Junior Backend Developer</title>
+    <meta
+      name="description"
+      content="Mohamed Moamen, Junior Backend Developer in Cairo, Egypt. Node.js, NestJS, TypeScript, REST APIs, auth and databases. Open to internships and entry-level backend roles."
+    />
+    <meta name="author" content="Mohamed Moamen" />
+    <meta name="theme-color" content="#14171c" />
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Mohamed Moamen — Junior Backend Developer" />
+    <meta
+      property="og:description"
+      content="Backends that don't wake you up at 3am. Node.js, NestJS, TypeScript, REST, auth and databases. Open to work."
+    />
+    <meta property="og:url" content="https://mohamedmoamen-portfolio.vercel.app/" />
+    <meta property="og:image" content="https://mohamedmoamen-portfolio.vercel.app/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:site_name" content="Mohamed Moamen" />
+
+    <!-- Twitter -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Mohamed Moamen — Junior Backend Developer" />
+    <meta
+      name="twitter:description"
+      content="Backends that don't wake you up at 3am. Node.js, NestJS, TypeScript, REST, auth and databases. Open to work."
+    />
+    <meta name="twitter:image" content="https://mohamedmoamen-portfolio.vercel.app/og-image.png" />
+
+    <!-- Fonts: preconnect + display swap to avoid blocking render -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Set theme class before paint to avoid flash -->
+    <script>
+      (function () {
+        try {
+          var stored = localStorage.getItem('theme');
+          var prefersLight = window.matchMedia('(prefers-color-scheme: light)').matches;
+          var theme = stored || (prefersLight ? 'light' : 'dark');
+          document.documentElement.classList.toggle('dark', theme === 'dark');
+          document.documentElement.classList.toggle('light', theme === 'light');
+        } catch (e) {}
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

@@ -1,0 +1,125 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --bg: 246 244 239;
+    --surface: 255 255 255;
+    --surface-2: 239 236 229;
+    --text: 42 47 54;
+    --muted: 91 98 107;
+    --line: 226 221 211;
+    --accent: 63 143 127;
+    --accent-soft: 227 240 236;
+    --amber: 154 107 31;
+    color-scheme: light;
+  }
+
+  .dark {
+    --bg: 20 23 28;
+    --surface: 28 33 40;
+    --surface-2: 35 41 50;
+    --text: 214 221 230;
+    --muted: 147 160 173;
+    --line: 43 50 60;
+    --accent: 111 183 168;
+    --accent-soft: 31 56 51;
+    --amber: 224 184 119;
+    color-scheme: dark;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+
+  body {
+    @apply bg-bg text-text font-sans antialiased;
+    line-height: 1.7;
+    text-rendering: optimizeLegibility;
+  }
+
+  /* Visible, consistent keyboard focus for everything interactive */
+  a:focus-visible,
+  button:focus-visible,
+  input:focus-visible,
+  textarea:focus-visible,
+  [tabindex]:focus-visible {
+    @apply outline-none ring-2 ring-accent ring-offset-2 ring-offset-bg rounded-md;
+  }
+
+  ::selection {
+    background: rgb(var(--accent));
+    color: rgb(var(--bg));
+  }
+
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+}
+
+@layer components {
+  .wrap {
+    @apply mx-auto w-full max-w-3xl px-5 sm:px-8;
+  }
+
+  .section {
+    @apply scroll-mt-24 py-16 sm:py-20;
+    border-top: 1px solid rgb(var(--line));
+  }
+
+  .section-title {
+    @apply mb-8 font-mono text-sm font-medium text-muted;
+  }
+  .section-title::before {
+    content: '# ';
+    color: rgb(var(--accent));
+  }
+
+  .card {
+    @apply rounded-card border border-line bg-surface shadow-soft;
+  }
+
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-lg border border-line bg-surface px-4 py-2.5 font-mono text-sm text-text transition-all duration-200 ease-calm hover:-translate-y-0.5 hover:border-accent hover:text-accent;
+  }
+
+  .btn-primary {
+    @apply border-accent bg-accent text-bg hover:bg-transparent hover:text-accent;
+  }
+
+  .chip {
+    @apply inline-flex items-center rounded-md border border-line bg-surface-2 px-2.5 py-1 font-mono text-xs text-muted transition-colors duration-150;
+  }
+
+  .prose-calm {
+    @apply max-w-prose text-[15.5px] leading-[1.75] text-text/90;
+  }
+}
+
+/* Respect reduced-motion globally for transform-based hovers */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+  .hover\:-translate-y-0\.5:hover {
+    transform: none !important;
+  }
+}
