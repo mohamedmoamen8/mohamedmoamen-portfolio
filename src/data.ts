@@ -13,7 +13,7 @@ export const profile = {
   avatar: '/avatar.webp',
   headline: "Mohamed Moamen builds backends that don't wake you up at 3am.",
   intro:
-    'Computer Science graduate focused on Node.js, NestJS, and TypeScript — REST APIs, auth systems, and databases that hold their shape under load. Currently looking for internships and entry-level backend roles.',
+    'Computer Science graduate focused on Node.js, NestJS, and TypeScript — REST APIs, auth systems, and databases that hold their shape under load. Available for freelance backend work.',
 } as const;
 
 // Nav order MUST match the on-page section order.
